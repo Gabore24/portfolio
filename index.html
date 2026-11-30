@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Case study: trade-show lead capture in Make and a stage-driven demo follow-up system in the Brevo CRM.">
+<title>Lead-to-Demo Automation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef1f4);--soft:light-dark(#5b6672,#a4aeb8);--rule:light-dark(#dde2e7,#2a323b);--panel:light-dark(#f5f7f9,#171d24);--sun:light-dark(#ffd84a,#e8c23a);--sunink:#101418;--go:light-dark(#0f8a5f,#3fc28f);--stop:light-dark(#c8362f,#ef6b63);--node:light-dark(#101418,#eef1f4);--nodeink:light-dark(#ffffff,#101418)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+h1{font-size:clamp(32px,4.4vw,50px);line-height:1.05;letter-spacing:-.02em;font-weight:800;margin:0 0 14px;max-width:16em}
+h2{font-size:clamp(22px,2.4vw,28px);line-height:1.15;letter-spacing:-.01em;font-weight:800;margin:0 0 12px}
+h3{font-size:17px;margin:0 0 6px;font-weight:700}
+p{margin:0 0 12px;max-width:68ch}
+.lede{font-size:18px;color:var(--soft);max-width:60ch}
+.by{font-size:14px;color:var(--soft);margin-top:18px}
+.top{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.fig1{grid-column:1/-1;background:var(--sun);color:var(--sunink);padding:18px 20px;border-radius:6px}
+.fig1 b{font-size:clamp(48px,6vw,68px);line-height:1;letter-spacing:-.03em;display:block;font-weight:800}
+.f{border-top:2px solid var(--ink);padding-top:8px}
+.f b{font-size:28px;line-height:1.1;font-weight:800;display:block;white-space:nowrap}
+.f span,.fig1 span{font-size:14px;display:block;line-height:1.35}
+.route{margin-top:clamp(24px,3vw,40px);overflow-x:auto}
+.stages{display:grid;grid-template-columns:repeat(8,minmax(92px,1fr));gap:0;min-width:760px;position:relative}
+.st{position:relative;text-align:center;padding:0 4px}
+.st::before{content:"";position:absolute;top:21px;left:0;right:0;height:4px;background:var(--ink)}
+.st:first-child::before{left:50%}.st:last-child::before{right:50%}
+.dot{position:relative;width:46px;height:46px;border-radius:50%;margin:0 auto 8px;background:var(--node);color:var(--nodeink);display:grid;place-items:center;font-weight:800;font-size:15px}
+.st.won .dot{background:var(--go)}.st.lost .dot{background:var(--stop)}
+.st.hook .dot{box-shadow:0 0 0 5px var(--sun)}
+.st small{display:block;font-size:14px;font-weight:700;line-height:1.25}
+.st em{display:block;font-style:normal;font-size:13px;color:var(--soft);line-height:1.3;margin-top:4px}
+.legend{font-size:14px;color:var(--soft);margin-top:14px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;box-shadow:0 0 0 3px var(--sun);background:var(--node);margin:0 8px 0 2px;vertical-align:-1px}
+.part{border-top:1px solid var(--rule)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:start}
+.flow{background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:18px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.node{background:var(--bg);border:1.5px solid var(--ink);border-radius:6px;padding:8px 12px;font-size:14px;line-height:1.3}
+.node b{display:block;font-size:14px}
+.node.ok{border-color:var(--go)}.node.bad{border-color:var(--stop)}
+.arr{color:var(--soft);font-weight:700}
+.branch{margin:12px 0 0 18px;padding-left:14px;border-left:2px dashed var(--stop)}
+.branch p{font-size:14px;color:var(--soft);margin:0 0 8px}
+.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+.steps li{position:relative;padding:0 0 14px 40px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--node);color:var(--nodeink);display:grid;place-items:center;font-size:13px;font-weight:800}
+.steps li.y::before{background:var(--go)}.steps li.n::before{background:var(--stop)}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:13px;top:30px;bottom:2px;width:2px;background:var(--rule)}
+.note{background:var(--panel);border-left:4px solid var(--sun);padding:12px 16px;border-radius:0 6px 6px 0;font-size:15px;margin-top:8px}
+.note b{display:block}
+ul.plain{padding-left:20px;margin:0}
+ul.plain li{margin-bottom:6px}
+.foot{font-size:14px;color:var(--soft)}
+@media(max-width:820px){.top,.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.stages{grid-template-columns:minmax(0,1fr);min-width:0}.st{display:grid;grid-template-columns:46px minmax(0,1fr);gap:12px;text-align:left;padding:0 0 14px}.st::before{top:0;bottom:0;left:21px;right:auto;width:4px;height:auto}.st:first-child::before{top:23px;left:21px}.st:last-child::before{bottom:auto;height:23px;right:auto}.dot{margin:0}.st small{padding-top:4px}}
+</style>
+</head>
+<body>
+<section class="band">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>From a badge scan to a booked demo, without manual follow-up</h1>
+        <p class="lede">A lead-capture and demo follow-up system I built in Make and the Brevo CRM for two B2B companies in the medical-device sector: trade-show leads land in the CRM within a second, and every deal stage triggers its own follow-up until the prospect books a meeting or the deal is closed as lost.</p>
+        <p class="by">Gábor Farkas · Make, Brevo CRM, Scan2Lead · 2026</p>
+      </div>
+      <div class="figs">
+        <div class="fig1"><b>161</b><span>trade-show leads captured live into the CRM during MEDICA 2026 (74 + 87, two companies)</span></div>
+        <div class="f"><b>8</b><span>deal stages, each wired to automations</span></div>
+        <div class="f"><b>10</b><span>follow-up workflows (5 for attended, 5 for no-show)</span></div>
+        <div class="f"><b>&lt; 1 s</b><span>from scan to CRM contact</span></div>
+        <div class="f"><b>3 × 10 min</b><span>automatic retries before a lead needs a human</span></div>
+      </div>
+    </div>
+
+    <div class="route" role="img" aria-label="Deal pipeline: New, Demo scheduled, After demo, In negotiation, Renewal, Didn't show up, Won, Lost">
+      <div class="stages">
+        <div class="st"><div class="dot">1</div><div><small>New</small><em>lead created</em></div></div>
+        <div class="st"><div class="dot">2</div><div><small>Demo scheduled</small><em>set automatically when a meeting is booked</em></div></div>
+        <div class="st hook"><div class="dot">3</div><div><small>After demo</small><em>starts the 5-step "attended" chain</em></div></div>
+        <div class="st"><div class="dot">4</div><div><small>In negotiation</small><em>sales takes over</em></div></div>
+        <div class="st"><div class="dot">5</div><div><small>Renewal</small><em>existing customers</em></div></div>
+        <div class="st hook"><div class="dot">6</div><div><small>Didn't show up</small><em>starts the 5-step "no-show" chain</em></div></div>
+        <div class="st won"><div class="dot">✓</div><div><small>Won</small><em>closed by sales</em></div></div>
+        <div class="st lost"><div class="dot">✕</div><div><small>Lost</small><em>set automatically after the last step, with a reason</em></div></div>
+      </div>
+    </div>
+    <p class="legend"><i></i>stages that trigger a follow-up chain. The pipeline is what drives the emails, not a contact list.</p>
+  </div>
+</section>
+
+<section class="band part">
+  <div class="wrap two">
+    <div>
+      <h2>1. Trade-show leads go straight into the CRM</h2>
+      <p>At the booth, staff scan visitor badges with Scan2Lead. A Make scenario picks up every new or edited scan instantly, skips scans with no email or ones that were deleted, and creates or updates the contact in Brevo, so there are no duplicates.</p>
+      <p>It maps name, company, job title, country, website and the visitor's role (worked out from the on-site lead form answer), and records marketing consent with the scan time as the consent date. The same design runs for two companies, each on its own Scan2Lead and Brevo accounts.</p>
+      <div class="note"><b>A real failure, and the fix</b>When a scan was edited at the booth, the scenario ran again and Brevo refused the update because the phone number was already stored. I added an error route that repeats the update without the phone fields, so the edit still lands and the run doesn't fail. If that fails too, Make retries three times, ten minutes apart, and keeps the run for review instead of dropping it.</div>
+    </div>
+    <div class="flow" aria-label="Make scenario">
+      <div class="row">
+        <div class="node"><b>Scan2Lead</b>new or edited scan</div><span class="arr">→</span>
+        <div class="node"><b>Filter</b>has email, not deleted</div><span class="arr">→</span>
+        <div class="node ok"><b>Brevo</b>create or update contact, all fields</div>
+      </div>
+      <div class="branch">
+        <p>on error</p>
+        <div class="row">
+          <div class="node"><b>Brevo</b>same update, without phone fields</div><span class="arr">→</span>
+          <div class="node bad"><b>Retry</b>3 times, every 10 min, then held for review</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band part">
+  <div class="wrap two">
+    <div>
+      <h2>2. Follow-up that reacts to what the prospect does</h2>
+      <p>When a deal moves to <b>After demo</b> or <b>Didn't show up</b>, a five-step chain starts. Each step waits for the prospect's behaviour rather than a fixed timetable, and the moment they book a meeting, the deal moves itself to <b>Demo scheduled</b>.</p>
+      <div class="note"><b>Checking before acting</b>Every step first checks that the deal is still in the same stage. If a salesperson has moved it by hand in the meantime, the chain stops and the prospect gets no out-of-date email.</div>
+      <div class="note"><b>Working around a platform limit</b>Brevo won't save an automation without a trigger, but steps 2 to 5 should only ever be started by the previous step. I gave them a trigger that never fires in our account and chained them with "start another workflow", so each step stays small and readable.</div>
+    </div>
+    <div class="flow">
+      <ol class="steps">
+        <li><h3>Guard</h3>Is the deal still in this stage? If not, stop.</li>
+        <li><h3>Email</h3>A follow-up written for this step (e.g. "Following up on your demo").</li>
+        <li><h3>Wait up to 6 days for an open</h3>No open: go to the next step's chain.</li>
+        <li><h3>Wait up to 12 hours for a click on the booking link</h3>Only clicks on the meeting link count.</li>
+        <li class="y"><h3>Meeting booked</h3>Deal moves to <b>Demo scheduled</b> automatically.</li>
+        <li class="n"><h3>After step 5 with no booking</h3>Deal moves to <b>Lost</b> with the reason "not interested", so the pipeline stays clean without anyone tidying it.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="band part">
+  <div class="wrap two">
+    <div>
+      <h2>What I'd bring to the role</h2>
+      <ul class="plain">
+        <li>Workflows driven by CRM stages, with enrollment and exit rules, not one-off blasts.</li>
+        <li>Failure handling designed in: guards, fallback routes, retries, nothing silently lost.</li>
+        <li>Consent recorded at the point of capture, with its date.</li>
+        <li>Comfortable below the no-code layer too: APIs, webhooks, JSON, and small tools built with Claude Code (Python, TypeScript).</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Tools</h2>
+      <p>Make (scenarios, filters, error routes, retries) · Brevo CRM (deals, pipelines, automations, segments) · Scan2Lead · also n8n, Supabase, Vercel, GitHub Actions, Claude Code.</p>
+      <p class="foot">Company names, customer data and email copy are left out on purpose. The flows and numbers above are from the live systems.</p>
+    </div>
+  </div>
+</section>
+</body>
+</html>
