@@ -4,101 +4,68 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gábor Farkas · Projects</title>
-<meta name="description" content="Projects by Gábor Farkas: AI agents, workflow automation, CI/CD and full-stack web work.">
+<meta name="description" content="Things I've built at work and in my free time: automations, AI agents, WordPress, React and Laravel.">
 <style>
-:root{--bg:#fff;--ink:#1a1a1a;--soft:#666;--line:#e5e5e5;--card:#fafafa;--tag:#eef1f5;--link:#1f5fbf}
-@media (prefers-color-scheme:dark){:root{--bg:#141414;--ink:#e8e8e8;--soft:#9a9a9a;--line:#2c2c2c;--card:#1b1b1b;--tag:#262b33;--link:#7fb0ff}}
+:root{--navy:#0c0e6e;--bg:#fff;--ink:#222;--soft:#666;--line:#ddd;--accent:var(--navy);--tint:#eef0fa}
+@media (prefers-color-scheme:dark){:root{--bg:#0a0a0c;--ink:#e6e6e6;--soft:#999;--line:#2a2a33;--accent:#8c8dc0;--tint:#14152e}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
-main{max-width:760px;margin:0 auto;padding:48px 20px 64px}
-a{color:var(--link)}
-h1{font-size:32px;line-height:1.2;margin:0 0 6px}
-.lead{color:var(--soft);margin:0 0 10px}
-.links{font-size:15px;margin:0 0 36px}
-.links a{margin-right:14px}
-h2{font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);margin:40px 0 12px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px 20px;margin:0 0 14px}
-.card h3{font-size:19px;margin:0 0 6px}
-.card p{margin:0 0 8px}
-.card ul{margin:0 0 8px;padding-left:20px}
-.card li{margin:0 0 4px}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0;list-style:none}
-.tags li{background:var(--tag);border-radius:4px;padding:1px 8px;font-size:13px;margin:0}
-.more{font-size:15px;margin:8px 0 0}
-.foot{color:var(--soft);font-size:14px;border-top:1px solid var(--line);margin-top:40px;padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+header{background:var(--navy);color:#fff}
+header .in{max-width:700px;margin:0 auto;padding:44px 20px 36px}
+header p{color:#d8d9f0}
+header a{color:#fff}
+header .small{color:#d8d9f0}
+main{max-width:700px;margin:0 auto;padding:8px 20px 64px}
+a{color:var(--accent)}
+h1{font-size:32px;margin:0 0 12px}
+h2{font-size:22px;color:var(--accent);margin:44px 0 4px;padding-bottom:6px;border-bottom:3px solid var(--accent);display:inline-block}
+h3{font-size:18px;margin:28px 0 4px;padding-left:10px;border-left:4px solid var(--accent)}
+.note{background:var(--tint);border-radius:6px;padding:12px 16px}
+p{margin:0 0 12px}
+.small{color:var(--soft);font-size:15px}
+img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:4px;margin:12px 0 4px}
 </style>
 </head>
 <body>
+<header><div class="in">
+<h1>Hi, I'm Gábor</h1>
+<p>I'm a software developer from Subotica, Serbia. I finished my IT degree in 2025 and since then I've been working on WordPress sites, internal tools and automations for two small companies in the medical-device field. The part I like most is automating boring work, lately with AI.</p>
+<p>This page is a list of things I've built, at work and in my free time.</p>
+<p class="small"><a href="https://github.com/Gabore24">GitHub</a> · <a href="https://www.linkedin.com/in/gabor-farkas-461a36384">LinkedIn</a></p>
+</div></header>
 <main>
-<h1>Gábor Farkas</h1>
-<p class="lead">Software engineer. I build AI agents, workflow automations and the web systems around them, and I care about them still working the day after launch.</p>
-<p class="links"><a href="https://github.com/Gabore24">GitHub</a><a href="https://www.linkedin.com/in/gabor-farkas-461a36384">LinkedIn</a></p>
 
 <h2>At work</h2>
 
-<div class="card">
+<h3>Trade-show leads into the CRM</h3>
+<p>At the MEDICA trade fair our booth staff scan visitors' badges. I connected the scanner to our CRM (Brevo) with Make, so every lead shows up in the CRM a second after the scan. Then I set up follow-up emails that check where the deal is before sending anything. 160+ leads came in this way during the 2026 show.</p>
+<img src="make-scenario.png" alt="The Make scenario: scanner, filter, Brevo create contact, and an error route with retry" width="1205" height="280">
+<p class="small note">The real scenario. The lower branch is the error route I added after it failed during the fair. <a href="crm-automation.html">The full story is here.</a></p>
+
 <h3>AI assistant for support emails</h3>
-<p>Support kept answering the same questions. The assistant sorts each incoming email, finds the answer in our own documentation and drafts a reply in the team's tone. A person approves every reply before it is sent.</p>
-<ul>
-<li>First built in n8n (30 nodes, a vector store, a wait-for-approval webhook), then rebuilt in Python when it grew.</li>
-<li>Retrieval: my own indexing script turns our two websites into 1,800+ chunks in Qdrant, with versioned collections so a bad re-index can be rolled back.</li>
-<li>Nearly 500 automated tests, runs in Docker.</li>
-</ul>
-<ul class="tags"><li>Python</li><li>FastAPI</li><li>LangGraph</li><li>Qdrant</li><li>PostgreSQL / pgvector</li><li>n8n</li><li>Docker</li></ul>
-</div>
+<p>We kept answering the same support questions, so I built an assistant that reads incoming emails, looks up the answer in our documentation and writes a draft reply. Nothing is sent automatically: someone always reads and approves it first.</p>
+<p>I first made it in n8n. When it got bigger and harder to change, I rebuilt it in Python (FastAPI and LangGraph). The documentation search uses Qdrant: I wrote a script that indexes our two websites (1,800+ chunks), and it has nearly 500 tests.</p>
 
-<div class="card">
-<h3>Trade-show leads to booked demos</h3>
-<p>Badge scans from the MEDICA trade fair go straight into the CRM, and follow-up emails react to where each deal is in the sales pipeline. 160+ leads arrived during the 2026 show, each within a second of the scan.</p>
-<ul class="tags"><li>Make</li><li>Brevo CRM</li><li>Webhooks</li><li>Error handling</li></ul>
-<p class="more"><a href="crm-automation.html">Read the case study →</a></p>
-</div>
-
-<div class="card">
-<h3>Deploy pipeline with AI agents</h3>
-<p>A release pipeline for two live WordPress sites (a WooCommerce shop and a SaaS marketing site): staging first, a database backup before every release, a smoke check after it, and automatic rollback if the check fails.</p>
-<ul>
-<li>770+ deploys so far, no production rollback needed.</li>
-<li>Claude Code agents write the change, review it and test it on staging; I approve before anything reaches production.</li>
-</ul>
-<ul class="tags"><li>GitHub Actions</li><li>Bash</li><li>WordPress / WooCommerce</li><li>PHP</li><li>Claude Code</li></ul>
-</div>
+<h3>Deploy pipeline for our WordPress sites</h3>
+<p>I built the GitHub Actions pipeline that deploys our two WordPress sites (one is a WooCommerce shop). Every change goes to staging first, the database is backed up before a release, and if the site check fails after deploying, it rolls back on its own. 770+ deploys so far and we never had to roll back production.</p>
+<p>I also set up Claude Code agents that write and test changes on staging. I check the result and only then does it go live.</p>
 
 <h2>Side projects</h2>
 
-<div class="card">
-<h3>domain-signals: an LLM agent that checks domains for phishing</h3>
-<p>Give it a domain and it collects DNS, TLS, HTTP and blocklist facts in parallel. An LLM decides which checks to run and returns a verdict with reasons. Every step is logged, and an evaluation set measures how often it is right: 29 of 30 correct on the first run.</p>
-<ul class="tags"><li>Python</li><li>asyncio</li><li>FastAPI</li><li>Gemini / Claude API</li><li>pytest</li><li>Docker</li></ul>
-<p class="more"><a href="https://github.com/Gabore24/domain-signals">Code on GitHub →</a></p>
-</div>
+<h3>domain-signals</h3>
+<p>A Python API that checks a domain (DNS, TLS certificate, HTTP response, phishing blocklist) and an AI agent on top of it that decides if the domain looks like phishing. I wanted to learn how to build an agent properly, so it logs every step and I made a small test set to measure it: 29 out of 30 correct on the first run. <a href="https://github.com/Gabore24/domain-signals">Code on GitHub</a></p>
 
-<div class="card">
-<h3>Open-source contribution: Serbian tax form tool</h3>
-<p>Added Trading 212 and Revolut CSV import to Porezator, a tool that prepares the Serbian capital-gains tax form, plus a warning for the half-year filing rule.</p>
-<ul class="tags"><li>JavaScript</li><li>CSV parsing</li><li>Vercel</li></ul>
-<p class="more"><a href="https://porezator-rouge.vercel.app">Live</a> · <a href="https://github.com/ilicmarko/porezator/pull/3">Pull request</a></p>
-</div>
+<h3>Porezator (open-source contribution)</h3>
+<p>Porezator is a small tool that fills out the Serbian capital gains tax form. I added Trading 212 and Revolut CSV import and a warning about the half-year filing rule. <a href="https://porezator-rouge.vercel.app">Live version</a> · <a href="https://github.com/ilicmarko/porezator/pull/3">My pull request</a></p>
 
-<div class="card">
-<h3>Automated video pipeline</h3>
-<p>One recorded voice track in, finished videos out: speech-to-text, automatic pause cutting, voice conversion, then a data-driven render in Remotion and a final mix with ffmpeg. It also makes vertical Shorts with subtitles and checks new topics against old ones to avoid repeats.</p>
-<ul class="tags"><li>Remotion</li><li>React</li><li>TypeScript</li><li>Python</li><li>ffmpeg</li><li>Speech-to-text</li></ul>
-</div>
+<h3>Video pipeline</h3>
+<p>For a hobby YouTube project I got tired of editing by hand, so I automated it: speech-to-text, cutting out pauses, voice conversion, then the video is rendered from data with Remotion (React) and mixed with ffmpeg. It also makes vertical Shorts with subtitles.</p>
 
-<div class="card">
-<h3>Installable web app with push notifications</h3>
-<p>A private app built with a partner: React front end, Supabase for the database and Google sign-in (access limited to invited users), installable as a PWA with offline caching, and web push notifications sent from the server.</p>
-<ul class="tags"><li>React 19</li><li>Vite</li><li>Supabase</li><li>PWA / Workbox</li><li>Web Push</li><li>Vercel</li></ul>
-</div>
+<h3>Web app with my partner</h3>
+<p>A private app just for the two of us. It's React + Vite with Supabase for the database and Google sign-in, installable on the phone as a PWA, and it sends push notifications.</p>
 
-<div class="card">
-<h3>Features in a team Laravel app</h3>
-<p>Part-time work in a shared Laravel codebase: a multi-step form intake, per-ticket currencies with statistics, CSV subscriber import and a budget module with approvals.</p>
-<ul class="tags"><li>Laravel</li><li>PHP</li><li>MySQL</li></ul>
-</div>
-
-<p class="foot">Company and product names, customer data and private code are left out.</p>
+<h3>Laravel features</h3>
+<p>Part time, I work on a friend's Laravel app. I built a multi-step form intake, a budget module with approvals, per-ticket currencies and a CSV import for subscribers.</p>
 </main>
 </body>
 </html>
