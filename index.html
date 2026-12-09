@@ -3,53 +3,102 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Trade-show leads to booked demos</title>
-<meta name="description" content="How I connected trade-show badge scans to the Brevo CRM with Make, and built demo follow-ups driven by deal stages.">
+<title>Gábor Farkas · Projects</title>
+<meta name="description" content="Projects by Gábor Farkas: AI agents, workflow automation, CI/CD and full-stack web work.">
 <style>
-:root{--bg:#fff;--ink:#1a1a1a;--soft:#666;--line:#e5e5e5;--code:#f4f4f4}
-@media (prefers-color-scheme:dark){:root{--bg:#141414;--ink:#e8e8e8;--soft:#9a9a9a;--line:#2c2c2c;--code:#1f1f1f}}
+:root{--bg:#fff;--ink:#1a1a1a;--soft:#666;--line:#e5e5e5;--card:#fafafa;--tag:#eef1f5;--link:#1f5fbf}
+@media (prefers-color-scheme:dark){:root{--bg:#141414;--ink:#e8e8e8;--soft:#9a9a9a;--line:#2c2c2c;--card:#1b1b1b;--tag:#262b33;--link:#7fb0ff}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
-main{max-width:700px;margin:0 auto;padding:48px 20px 64px}
-h1{font-size:30px;line-height:1.25;margin:0 0 8px}
-h2{font-size:21px;margin:40px 0 8px}
-p,li{margin:0 0 12px}
-.meta{color:var(--soft);font-size:15px;margin-bottom:28px}
-img{display:block;width:100%;height:auto;border-radius:6px;margin:16px 0 6px}
-.cap{color:var(--soft);font-size:14px;margin-bottom:20px}
-ol{padding-left:22px}
-code{background:var(--code);padding:1px 5px;border-radius:4px;font-size:15px}
-hr{border:0;border-top:1px solid var(--line);margin:40px 0 20px}
-.foot{color:var(--soft);font-size:14px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:48px 20px 64px}
+a{color:var(--link)}
+h1{font-size:32px;line-height:1.2;margin:0 0 6px}
+.lead{color:var(--soft);margin:0 0 10px}
+.links{font-size:15px;margin:0 0 36px}
+.links a{margin-right:14px}
+h2{font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);margin:40px 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px 20px;margin:0 0 14px}
+.card h3{font-size:19px;margin:0 0 6px}
+.card p{margin:0 0 8px}
+.card ul{margin:0 0 8px;padding-left:20px}
+.card li{margin:0 0 4px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0;list-style:none}
+.tags li{background:var(--tag);border-radius:4px;padding:1px 8px;font-size:13px;margin:0}
+.more{font-size:15px;margin:8px 0 0}
+.foot{color:var(--soft);font-size:14px;border-top:1px solid var(--line);margin-top:40px;padding-top:16px}
 </style>
 </head>
 <body>
 <main>
-<h1>Trade-show leads to booked demos</h1>
-<p class="meta">Gábor Farkas · Make, Brevo CRM · 2026</p>
+<h1>Gábor Farkas</h1>
+<p class="lead">Software engineer. I build AI agents, workflow automations and the web systems around them, and I care about them still working the day after launch.</p>
+<p class="links"><a href="https://github.com/Gabore24">GitHub</a><a href="https://www.linkedin.com/in/gabor-farkas-461a36384">LinkedIn</a></p>
 
-<p>Two companies I work for, both in the medical-device field, exhibit at MEDICA, the big medical trade fair. I connected their badge scanner to the CRM, so a lead is in the CRM while the visitor is still at the booth, and built follow-ups that react to where each deal is.</p>
-<p><strong>Result:</strong> 161 leads (74 + 87) landed in the CRM during MEDICA 2026, each within a second of the scan.</p>
+<h2>At work</h2>
 
-<h2>Scanner to CRM (Make)</h2>
-<img src="make-scenario.png" alt="Make scenario: Scan2Lead, filter 'Email exists', Brevo create contact, Brevo create contact on the error route, then Retry" width="1205" height="280">
-<p class="cap">The live scenario. Modules 5 and 8 are the error route.</p>
-<p>Every new or edited scan creates or updates a Brevo contact, with consent and the scan time as the consent date. Scans without an email are skipped.</p>
-<p>A bug I hit live: when staff edited a lead at the booth, the scenario ran again and Brevo rejected the update because the phone number was already stored. The error route now repeats the update without the phone fields. If that fails too, Make retries 3 times, 10 minutes apart, and keeps the run for review.</p>
+<div class="card">
+<h3>AI assistant for support emails</h3>
+<p>Support kept answering the same questions. The assistant sorts each incoming email, finds the answer in our own documentation and drafts a reply in the team's tone. A person approves every reply before it is sent.</p>
+<ul>
+<li>First built in n8n (30 nodes, a vector store, a wait-for-approval webhook), then rebuilt in Python when it grew.</li>
+<li>Retrieval: my own indexing script turns our two websites into 1,800+ chunks in Qdrant, with versioned collections so a bad re-index can be rolled back.</li>
+<li>Nearly 500 automated tests, runs in Docker.</li>
+</ul>
+<ul class="tags"><li>Python</li><li>FastAPI</li><li>LangGraph</li><li>Qdrant</li><li>PostgreSQL / pgvector</li><li>n8n</li><li>Docker</li></ul>
+</div>
 
-<h2>Follow-ups driven by deal stage (Brevo)</h2>
-<p>I set up the sales pipeline (New, Demo scheduled, After demo, In negotiation, Renewal, Didn't show up, Won, Lost). Moving a deal to <em>After demo</em> or <em>Didn't show up</em> starts a five-step follow-up. Each step:</p>
-<ol>
-<li>checks the deal is still in that stage, and stops if sales has moved it,</li>
-<li>sends one email,</li>
-<li>waits up to 6 days for an open, then 12 hours for a click on the booking link,</li>
-<li>if a meeting is booked, moves the deal to <em>Demo scheduled</em>; if not, starts the next step.</li>
-</ol>
-<p>After the fifth step without a booking, the deal is closed as <em>Lost</em> with the reason "not interested", so nobody has to clean up the pipeline.</p>
-<p>One workaround: Brevo won't save an automation without a trigger, but steps 2 to 5 should only be started by the step before. I gave them a trigger that never fires and chained them with "start another workflow".</p>
+<div class="card">
+<h3>Trade-show leads to booked demos</h3>
+<p>Badge scans from the MEDICA trade fair go straight into the CRM, and follow-up emails react to where each deal is in the sales pipeline. 160+ leads arrived during the 2026 show, each within a second of the scan.</p>
+<ul class="tags"><li>Make</li><li>Brevo CRM</li><li>Webhooks</li><li>Error handling</li></ul>
+<p class="more"><a href="crm-automation.html">Read the case study →</a></p>
+</div>
 
-<hr>
-<p class="foot">Company names, customer data and email copy are left out. Other work: <a href="https://github.com/Gabore24/domain-signals">domain-signals</a> (Python, an LLM agent that checks domains for phishing).</p>
+<div class="card">
+<h3>Deploy pipeline with AI agents</h3>
+<p>A release pipeline for two live WordPress sites (a WooCommerce shop and a SaaS marketing site): staging first, a database backup before every release, a smoke check after it, and automatic rollback if the check fails.</p>
+<ul>
+<li>770+ deploys so far, no production rollback needed.</li>
+<li>Claude Code agents write the change, review it and test it on staging; I approve before anything reaches production.</li>
+</ul>
+<ul class="tags"><li>GitHub Actions</li><li>Bash</li><li>WordPress / WooCommerce</li><li>PHP</li><li>Claude Code</li></ul>
+</div>
+
+<h2>Side projects</h2>
+
+<div class="card">
+<h3>domain-signals: an LLM agent that checks domains for phishing</h3>
+<p>Give it a domain and it collects DNS, TLS, HTTP and blocklist facts in parallel. An LLM decides which checks to run and returns a verdict with reasons. Every step is logged, and an evaluation set measures how often it is right: 29 of 30 correct on the first run.</p>
+<ul class="tags"><li>Python</li><li>asyncio</li><li>FastAPI</li><li>Gemini / Claude API</li><li>pytest</li><li>Docker</li></ul>
+<p class="more"><a href="https://github.com/Gabore24/domain-signals">Code on GitHub →</a></p>
+</div>
+
+<div class="card">
+<h3>Open-source contribution: Serbian tax form tool</h3>
+<p>Added Trading 212 and Revolut CSV import to Porezator, a tool that prepares the Serbian capital-gains tax form, plus a warning for the half-year filing rule.</p>
+<ul class="tags"><li>JavaScript</li><li>CSV parsing</li><li>Vercel</li></ul>
+<p class="more"><a href="https://porezator-rouge.vercel.app">Live</a> · <a href="https://github.com/ilicmarko/porezator/pull/3">Pull request</a></p>
+</div>
+
+<div class="card">
+<h3>Automated video pipeline</h3>
+<p>One recorded voice track in, finished videos out: speech-to-text, automatic pause cutting, voice conversion, then a data-driven render in Remotion and a final mix with ffmpeg. It also makes vertical Shorts with subtitles and checks new topics against old ones to avoid repeats.</p>
+<ul class="tags"><li>Remotion</li><li>React</li><li>TypeScript</li><li>Python</li><li>ffmpeg</li><li>Speech-to-text</li></ul>
+</div>
+
+<div class="card">
+<h3>Installable web app with push notifications</h3>
+<p>A private app built with a partner: React front end, Supabase for the database and Google sign-in (access limited to invited users), installable as a PWA with offline caching, and web push notifications sent from the server.</p>
+<ul class="tags"><li>React 19</li><li>Vite</li><li>Supabase</li><li>PWA / Workbox</li><li>Web Push</li><li>Vercel</li></ul>
+</div>
+
+<div class="card">
+<h3>Features in a team Laravel app</h3>
+<p>Part-time work in a shared Laravel codebase: a multi-step form intake, per-ticket currencies with statistics, CSV subscriber import and a budget module with approvals.</p>
+<ul class="tags"><li>Laravel</li><li>PHP</li><li>MySQL</li></ul>
+</div>
+
+<p class="foot">Company and product names, customer data and private code are left out.</p>
 </main>
 </body>
 </html>
